@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>批判的実在論の圏論的表現</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #00b894 0%, #00a085 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .presentation-container {
+            width: 1122px;
+            height: 794px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            padding: 45px;
+            display: none;
+            background: white;
+            position: relative;
+            overflow-y: auto;
+            padding-bottom: 100px; /* ナビゲーションボタンのスペース確保 */
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        .slide-header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #00b894;
+            padding-bottom: 15px;
+        }
+
+        .slide h1 {
+            color: #2c3e50;
+            font-size: 2.1em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .slide h2 {
+            color: #00b894;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .slide h3 {
+            color: #34495e;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+
+        .slide h4 {
+            color: #00a085;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .slide-content {
+            height: auto;
+            max-height: calc(100vh - 200px);
+        }
+
+        .layers-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .layer-box {
+            background: linear-gradient(135deg, #d5f4e6 0%, #81ecec 100%);
+            border: 2px solid #00b894;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .layer-real {
+            background: linear-gradient(135deg, #a4e5d9 0%, #81ecec 100%);
+            border-color: #00a085;
+        }
+
+        .layer-actual {
+            background: linear-gradient(135deg, #d5f4e6 0%, #b8f2e6 100%);
+            border-color: #00b894;
+        }
+
+        .layer-empirical {
+            background: linear-gradient(135deg, #e8f8f5 0%, #d5f4e6 100%);
+            border-color: #55b3a4;
+        }
+
+        .layer-title {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #00695c;
+            margin-bottom: 8px;
+        }
+
+        .layer-content {
+            font-size: 0.85em;
+            color: #2d3436;
+            line-height: 1.3;
+        }
+
+        .inclusion-diagram {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f0fffe;
+            border-radius: 10px;
+        }
+
+        .inclusion-box {
+            background: linear-gradient(135deg, #00b894 0%, #00a085 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            margin: 5px 0;
+            min-width: 200px;
+        }
+
+        .inclusion-symbol {
+            font-size: 1.5em;
+            color: #00b894;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .mapping-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.85em;
+        }
+
+        .mapping-table th,
+        .mapping-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .mapping-table th {
+            background: linear-gradient(135deg, #00b894 0%, #00a085 100%);
+            color: white;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .mapping-table tr:nth-child(even) {
+            background-color: #f0fffe;
+        }
+
+        .element-name {
+            font-weight: bold;
+            color: #00b894;
+        }
+
+        .flow-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f0fffe;
+            border-radius: 10px;
+            flex-wrap: wrap;
+        }
+
+        .flow-box {
+            background: linear-gradient(135deg, #00b894 0%, #00a085 100%);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            min-width: 100px;
+            margin: 5px;
+            font-size: 0.85em;
+        }
+
+        .flow-arrow {
+            font-size: 1.5em;
+            color: #00b894;
+            font-weight: bold;
+            margin: 0 5px;
+        }
+
+        .commutative-diagram {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 15px;
+            justify-items: center;
+            align-items: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f0fffe;
+            border-radius: 10px;
+        }
+
+        .diagram-node {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.7em;
+            color: white;
+            text-align: center;
+            line-height: 1.1;
+        }
+
+        .node-agency { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+        .node-mechanism { background: linear-gradient(135deg, #f39c12, #d68910); }
+        .node-condition { background: linear-gradient(135deg, #2ecc71, #27ae60); }
+        .node-actual { background: linear-gradient(135deg, #3498db, #2980b9); }
+        .node-real { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+        .node-empirical { background: linear-gradient(135deg, #1abc9c, #16a085); }
+
+        .diagram-arrow {
+            font-size: 1.2em;
+            color: #00b894;
+            font-weight: bold;
+        }
+
+        .causation-diagram {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f0fffe;
+            border-radius: 10px;
+        }
+
+        .causation-level {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #00b894;
+        }
+
+        .level-label {
+            font-weight: bold;
+            color: #00b894;
+            min-width: 80px;
+        }
+
+        .causation-arrow {
+            font-size: 1.5em;
+            color: #00b894;
+            font-weight: bold;
+        }
+
+        .dialectic-diagram {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 20px;
+            align-items: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f0fffe;
+            border-radius: 10px;
+        }
+
+        .dialectic-side {
+            text-align: center;
+        }
+
+        .dialectic-box {
+            background: linear-gradient(135deg, #00b894 0%, #00a085 100%);
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin: 5px 0;
+            font-size: 0.85em;
+        }
+
+        .dialectic-arrows {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ナビゲーション関連のスタイル */
+        .navigation-area {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .main-navigation {
+            display: flex;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .theory-navigation {
+            display: flex;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 8px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn {
+            padding: 8px 16px;
+            background: #00b894;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s ease;
+            font-size: 0.9em;
+        }
+
+        .nav-btn:hover {
+            background: #00a085;
+        }
+
+        .nav-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .home-btn {
+            background: #e74c3c;
+            margin-right: 15px;
+        }
+
+        .home-btn:hover {
+            background: #c0392b;
+        }
+
+        .theory-btn {
+            padding: 6px 12px;
+            font-size: 0.8em;
+        }
+
+        .theory-btn.ieee {
+            background: #3498db;
+        }
+
+        .theory-btn.ieee:hover {
+            background: #2980b9;
+        }
+
+        .theory-btn.structuralism {
+            background: #d63031;
+        }
+
+        .theory-btn.structuralism:hover {
+            background: #b71c1c;
+        }
+
+        .theory-btn.integral {
+            background: #9b59b6;
+        }
+
+        .theory-btn.integral:hover {
+            background: #8e44ad;
+        }
+
+        .slide-number {
+            position: absolute;
+            bottom: 100px;
+            right: 25px;
+            color: #7f8c8d;
+            font-weight: bold;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-left: 4px solid #f39c12;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-size: 0.95em;
+        }
+
+        .key-finding {
+            background: linear-gradient(135deg, #d1f2eb 0%, #a3e4d7 100%);
+            border-left: 4px solid #00b894;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-size: 0.95em;
+        }
+
+        .critical-box {
+            background: linear-gradient(135deg, #f0fffe 0%, #d5f4e6 100%);
+            border: 2px solid #00b894;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        ul {
+            padding-left: 18px;
+            line-height: 1.4;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        .formula-box {
+            background: #f0fffe;
+            border: 1px solid #00b894;
+            border-radius: 8px;
+            padding: 10px;
+            margin: 8px 0;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        .morphism-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.8em;
+        }
+
+        .morphism-table th,
+        .morphism-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .morphism-table th {
+            background: #00b894;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .morphism-name {
+            font-weight: bold;
+            color: #00b894;
+        }
+
+        .emergence-box {
+            background: linear-gradient(135deg, #a3e4d7 0%, #81ecec 100%);
+            border: 2px solid #00b894;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .retroduction-box {
+            background: linear-gradient(135deg, #fdcb6e 0%, #f39c12 100%);
+            border: 2px solid #e17055;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .convergence-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .theory-comparison {
+            background: #f0fffe;
+            border: 2px solid #00b894;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .comparison-title {
+            font-weight: bold;
+            color: #00b894;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <div class="slide-header">
+                <h1>批判的実在論の圏論的表現</h1>
+                <h2>社会変革理論の数学的基盤の構造化</h2>
+            </div>
+            <div class="slide-content">
+                <div class="critical-box">
+                    <h3>Roy Bhaskarによる批判的実在論</h3>
+                    <p>従来の実証主義と相対主義の対立を超克し、科学的実在論と社会的構成主義を統合する「第三の道」を提示する革新的な科学哲学・社会理論</p>
+                </div>
+
+                <div class="dialectic-diagram">
+                    <div class="dialectic-side">
+                        <h4>3層存在論</h4>
+                        <div class="dialectic-box">Real（実在層）<br>構造・力・機構・潜在性</div>
+                        <div class="dialectic-box">Actual（実際層）<br>事象・出来事・現実化</div>
+                        <div class="dialectic-box">Empirical（経験層）<br>観察・経験・現象</div>
+                    </div>
+                    
+                    <div class="dialectic-arrows">
+                        <div style="font-size: 1.5em; color: #00b894;">⇄</div>
+                        <div style="color: #00b894; font-weight: bold;">弁証法的<br>相互作用</div>
+                        <div style="font-size: 1.5em; color: #00b894;">⇄</div>
+                    </div>
+                    
+                    <div class="dialectic-side">
+                        <h4>エージェンシー-構造弁証法</h4>
+                        <div class="dialectic-box">Agency（行為主体）<br>個人的・集合的行為者</div>
+                        <div class="dialectic-box">Structure（社会構造）<br>制度・文化・権力関係</div>
+                        <div class="dialectic-box">Transformation（変革）<br>構造変化・社会変革</div>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>研究目標：</strong>批判的実在論の3層存在論とエージェンシー-構造弁証法を圏論的に分析し、創発的因果性のメカニズムを数学的に表現して社会変革理論の構造的本質を明確化する
+                </div>
+
+                <div class="key-finding">
+                    <strong>理論的革新：</strong>実証主義（客観的法則の発見）vs 解釈学（主観的意味の理解）、決定論 vs 自由意志論、構造主義 vs 個人主義の誤った対立を「止揚」する新しい科学哲学
+                </div>
+            </div>
+            <div class="slide-number">1/8</div>
+        </div>
+
+        <!-- Slide 2: 3層存在論 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>3層存在論の階層構造と包含関係</h2>
+            </div>
+            <div class="slide-content">
+                <div class="layers-grid">
+                    <div class="layer-box layer-real">
+                        <div class="layer-title">Real（実在層）</div>
+                        <div class="layer-content">
+                            最も深層の存在論的レベル：構造・力・機構・潜在力<br>
+                            直接観察不可能だが現象世界を産出する根本的な力<br>
+                            <strong>社会科学例：</strong>資本主義的生産関係、階級構造、権力関係、制度的メカニズム
+                        </div>
+                    </div>
+                    <div class="layer-box layer-actual">
+                        <div class="layer-title">Actual（実際層）</div>
+                        <div class="layer-content">
+                            実在の力が活性化されて生起する事象・出来事の領域<br>
+                            実在の潜在力が特定条件下で現実化されたもの<br>
+                            <strong>社会科学例：</strong>企業の倒産、失業の増加、社会運動の発生、政治的変革、制度改革
+                        </div>
+                    </div>
+                    <div class="layer-box layer-empirical">
+                        <div class="layer-title">Empirical（経験層）</div>
+                        <div class="layer-content">
+                            人間が観察・経験可能な現象の領域<br>
+                            実際の事象のうち人間の認識能力で捉えられる部分<br>
+                            <strong>社会科学例：</strong>統計データ、世論調査結果、メディア報道、個人の社会的経験
+                        </div>
+                    </div>
+                </div>
+
+                <div class="inclusion-diagram">
+                    <div class="inclusion-box layer-empirical">Empirical（経験層）</div>
+                    <div class="inclusion-symbol">⊆</div>
+                    <div class="inclusion-box layer-actual">Actual（実際層）</div>
+                    <div class="inclusion-symbol">⊆</div>
+                    <div class="inclusion-box layer-real">Real（実在層）</div>
+                </div>
+
+                <div class="formula-box">
+                    <strong>包含関係の数学的表現：</strong><br>
+                    Empirical ⊆ Actual ⊆ Real<br>
+                    （非対称的包含：逆は成立しない）
+                </div>
+
+                <div class="key-finding">
+                    <strong>重要な含意：</strong>すべての経験的現象は実際の事象に基づき、すべての実際の事象は実在の構造に基づく。しかし、実在の潜在力がすべて現実化されるわけではなく、現実化された事象がすべて経験されるわけでもない。この非対称性が科学的実在論の核心である。
+                </div>
+            </div>
+            <div class="slide-number">2/8</div>
+        </div>
+
+        <!-- Slide 3: 6要素への対象化 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>6要素パターンへの対象化</h2>
+            </div>
+            <div class="slide-content">
+                <table class="mapping-table">
+                    <thead>
+                        <tr>
+                            <th>圏論的要素</th>
+                            <th>批判的実在論概念</th>
+                            <th>理論的基盤</th>
+                            <th>機能的役割</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="element-name">Observer (A)</td>
+                            <td><strong>Agency</strong><br>個人的・集合的行為者</td>
+                            <td>エージェンシー-構造弁証法</td>
+                            <td>変革の主体的力</td>
+                        </tr>
+                        <tr>
+                            <td class="element-name">Focus (M)</td>
+                            <td><strong>Mechanism</strong><br>社会的機構・構造</td>
+                            <td>3層存在論（Real層）</td>
+                            <td>分析・変革の焦点</td>
+                        </tr>
+                        <tr>
+                            <td class="element-name">Method (C)</td>
+                            <td><strong>Condition</strong><br>変革条件・介入方法</td>
+                            <td>変革的実践論</td>
+                            <td>機構活性化の手段</td>
+                        </tr>
+                        <tr>
+                            <td class="element-name">Construction (E)</td>
+                            <td><strong>Actual</strong><br>実際的事象・変化</td>
+                            <td>3層存在論（Actual層）</td>
+                            <td>条件適用の結果</td>
+                        </tr>
+                        <tr>
+                            <td class="element-name">Target (R)</td>
+                            <td><strong>Real</strong><br>実在的構造・潜在力</td>
+                            <td>3層存在論（Real層）</td>
+                            <td>目標となる深層変革</td>
+                        </tr>
+                        <tr>
+                            <td class="element-name">Data (D)</td>
+                            <td><strong>Empirical</strong><br>経験的データ・現象</td>
+                            <td>3層存在論（Empirical層）</td>
+                            <td>観察可能な証拠</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="formula-box">
+                    <strong>批判的実在論圏の対象集合：</strong><br>
+                    ob(C_CR) = {A, M, C, E, R, D}
+                </div>
+
+                <div class="key-finding">
+                    この対象化により、批判的実在論の複雑な存在論的・社会理論的議論を、変革的認知プロセスの基本構造として統一的に理解することが可能となる
+                </div>
+            </div>
+            <div class="slide-number">3/8</div>
+        </div>
+
+        <!-- Slide 4: 射の定義 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>変革プロセスの射的記述</h2>
+            </div>
+            <div class="slide-content">
+                <table class="morphism-table">
+                    <thead>
+                        <tr>
+                            <th>射</th>
+                            <th>定義</th>
+                            <th>意味</th>
+                            <th>理論的基盤</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="morphism-name">analyze</td>
+                            <td>A → M</td>
+                            <td>社会的機構・構造の批判的分析</td>
+                            <td>逆行推論（retroduction）</td>
+                        </tr>
+                        <tr>
+                            <td class="morphism-name">identify</td>
+                            <td>M → C</td>
+                            <td>変革条件・介入方法の特定</td>
+                            <td>変革的実践論</td>
+                        </tr>
+                        <tr>
+                            <td class="morphism-name">intervene</td>
+                            <td>C → E</td>
+                            <td>実際的変化を引き起こす介入</td>
+                            <td>実践的介入論</td>
+                        </tr>
+                        <tr>
+                            <td class="morphism-name">transform</td>
+                            <td>E → R</td>
+                            <td>深層的構造変革としての定着</td>
+                            <td>構造変革論</td>
+                        </tr>
+                        <tr>
+                            <td class="morphism-name">manifest</td>
+                            <td>R → D</td>
+                            <td>変革された構造の経験的現れ</td>
+                            <td>経験的妥当化論</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>創発的フィードバック射</h4>
+                <table class="morphism-table">
+                    <tbody>
+                        <tr>
+                            <td class="morphism-name">learn</td>
+                            <td>D → A</td>
+                            <td>経験データから行為者への学習</td>
+                            <td>実践的学習論</td>
+                        </tr>
+                        <tr>
+                            <td class="morphism-name">reveal</td>
+                            <td>D → M</td>
+                            <td>新たな機構・問題の発見</td>
+                            <td>科学的発見論</td>
+                        </tr>
+                        <tr>
+                            <td class="morphism-name">validate</td>
+                            <td>E → D</td>
+                            <td>実際的変化の経験的検証</td>
+                            <td>批判的経験主義</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="highlight-box">
+                    <h4>射の特徴：</h4>
+                    <ul>
+                        <li>批判性：表面現象から深層機構への推論</li>
+                        <li>戦略性：機構の性質に応じた最適な介入設計</li>
+                        <li>実効性：具体的な社会的変化の産出</li>
+                        <li>創発性：新しい社会構造の創発</li>
+                        <li>可観測性：変革効果の客観的確認</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-number">4/8</div>
+        </div>
+
+        <!-- Slide 5: 創発的因果性 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>創発的因果性の数学的表現</h2>
+            </div>
+            <div class="slide-content">
+                <div class="causation-diagram">
+                    <div class="causation-level">
+                        <div class="level-label">下向き因果性</div>
+                        <div style="flex: 1; text-align: center;">
+                            <span>Real → Actual → Empirical</span>
+                        </div>
+                        <div class="causation-arrow">↓</div>
+                    </div>
+                    <div class="causation-level">
+                        <div class="level-label">上向き因果性</div>
+                        <div style="flex: 1; text-align: center;">
+                            <span>Agency → Structure Transformation</span>
+                        </div>
+                        <div class="causation-arrow">↑</div>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>数学的定式化：</h4>
+                    <div class="formula-box">
+                        <strong>下向き因果性：</strong><br>
+                        downward_causation = manifest ∘ transform: E → D
+                    </div>
+                    <div class="formula-box">
+                        <strong>上向き因果性：</strong><br>
+                        upward_causation = transform ∘ intervene ∘ identify ∘ analyze: A → R
+                    </div>
+                    <div class="formula-box">
+                        <strong>創発サイクル：</strong><br>
+                        emergence_cycle = learn ∘ manifest ∘ transform ∘ intervene ∘ identify ∘ analyze: A → A
+                    </div>
+                </div>
+
+                <div class="emergence-box">
+                    <h4>創発的因果性の特徴</h4>
+                    <ul style="text-align: left;">
+                        <li><strong>双方向性：</strong>上向き（エージェンシー→構造）と下向き（構造→現象）の因果性</li>
+                        <li><strong>層間相互作用：</strong>Real-Actual-Empirical間の複雑な相互作用</li>
+                        <li><strong>創発的特性：</strong>部分の総和を超えた新しい性質の出現</li>
+                        <li><strong>循環的発展：</strong>変革プロセスを通じた継続的な構造発展</li>
+                    </ul>
+                </div>
+
+                <div class="key-finding">
+                    <strong>重要な洞察：</strong>社会変革は単純な線形的因果関係ではなく、複数の存在論的層での創発的因果性による複雑な動的プロセスとして理解される
+                </div>
+            </div>
+            <div class="slide-number">5/8</div>
+        </div>
+
+        <!-- Slide 6: 可換図式 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>基本変革サイクルの可換図式</h2>
+            </div>
+            <div class="slide-content">
+                <div class="commutative-diagram">
+                    <div class="diagram-node node-agency">Agency<br>A</div>
+                    <div class="diagram-arrow">→<br>analyze</div>
+                    <div class="diagram-node node-mechanism">Mechanism<br>M</div>
+                    
+                    <div class="diagram-arrow">↑<br>learn</div>
+                    <div></div>
+                    <div class="diagram-arrow">↓<br>identify</div>
+                    
+                    <div class="diagram-node node-empirical">Empirical<br>D</div>
+                    <div class="diagram-arrow">←<br>manifest</div>
+                    <div class="diagram-node node-condition">Condition<br>C</div>
+                    
+                    <div class="diagram-arrow">↑<br>validate</div>
+                    <div class="diagram-arrow">←<br>transform</div>
+                    <div class="diagram-arrow">↓<br>intervene</div>
+                    
+                    <div class="diagram-node node-actual">Actual<br>E</div>
+                    <div class="diagram-arrow">→<br>reveal</div>
+                    <div class="diagram-node node-real">Real<br>R</div>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>可換性条件：</h4>
+                    <div class="formula-box">
+                        完全変革プロセス：<br>
+                        manifest ∘ transform ∘ intervene ∘ identify ∘ analyze = transformation_process: A → D
+                    </div>
+                    <div class="formula-box">
+                        学習サイクル：<br>
+                        learn ∘ manifest ∘ transform ∘ intervene ∘ identify ∘ analyze = development: A → A
+                    </div>
+                    <div class="formula-box">
+                        機構発見サイクル：<br>
+                        reveal ∘ validate ∘ intervene ∘ identify = discovery: M → M
+                    </div>
+                </div>
+
+                <div class="key-finding">
+                    これらの可換性条件により、批判的実在論が論理的に一貫した社会変革理論であることが数学的に証明される
+                </div>
+            </div>
+            <div class="slide-number">6/8</div>
+        </div>
+
+        <!-- Slide 7: 逆行推論と集合的行動 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>逆行推論の圏論的定式化と集合的行動</h2>
+            </div>
+            <div class="slide-content">
+                <div class="retroduction-box">
+                    <h4>逆行推論射の特殊性</h4>
+                    <div class="formula-box">
+                        retroduction: D → R<br>
+                        経験的現象から実在的機構を推論する特殊な射
+                    </div>
+                    <ul style="text-align: left; margin-top: 10px;">
+                        <li><strong>演繹的推論の逆方向：</strong>R → D の逆</li>
+                        <li><strong>帰納法とは異なる：</strong>D → D_general ではない</li>
+                        <li><strong>創造的推論：</strong>仮説的性格を持つ</li>
+                        <li><strong>非可逆性：</strong>retroduction ∘ deduction ≠ id_R</li>
+                    </ul>
+                </div>
+
+                <div class="dialectic-diagram">
+                    <div class="dialectic-side">
+                        <h4>個人的エージェンシー</h4>
+                        <div class="dialectic-box" style="font-size: 0.75em;">A_individual</div>
+                        <div class="dialectic-box" style="font-size: 0.75em;">M_personal</div>
+                        <div class="dialectic-box" style="font-size: 0.75em;">個人変革</div>
+                    </div>
+                    
+                    <div class="dialectic-arrows">
+                        <div style="font-size: 1.2em; color: #00b894;">collectivize</div>
+                        <div style="color: #00b894; font-weight: bold; font-size: 0.8em;">集合化射</div>
+                        <div style="font-size: 1.2em; color: #00b894;">⇄</div>
+                    </div>
+                    
+                    <div class="dialectic-side">
+                        <h4>集合的エージェンシー</h4>
+                        <div class="dialectic-box" style="font-size: 0.75em;">A_collective</div>
+                        <div class="dialectic-box" style="font-size: 0.75em;">M_shared</div>
+                        <div class="dialectic-box" style="font-size: 0.75em;">社会変革</div>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>集合的行動の数学的表現：</h4>
+                    <div class="formula-box">
+                        <strong>集合化の条件：</strong><br>
+                        • 共通の関心・利害の存在<br>
+                        • 組織化・連帯の形成<br>
+                        • 集合的アイデンティティの確立
+                    </div>
+                    <div class="formula-box">
+                        <strong>創発的効果：</strong><br>
+                        transform_power(A_collective) > Σ transform_power(A_individual)
+                    </div>
+                </div>
+
+                <div class="key-finding">
+                    <strong>社会変革の条件：</strong>個人的エージェンシーが集合化射を通じて集合的エージェンシーに変換されることで、個人レベルでは不可能な構造変革が可能となる
+                </div>
+            </div>
+            <div class="slide-number">7/8</div>
+        </div>
+
+        <!-- Slide 8: 3理論の構造的収束 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>研究成果：3理論の構造的収束の発見</h2>
+            </div>
+            <div class="slide-content">
+                <div class="convergence-grid">
+                    <div class="theory-comparison">
+                        <div class="comparison-title">IEEE 42010</div>
+                        <ul style="font-size: 0.8em; text-align: left;">
+                            <li>Observer (Stakeholder)</li>
+                            <li>Focus (Concern)</li>
+                            <li>Method (Viewpoint)</li>
+                            <li>Construction (View)</li>
+                            <li>Target (System)</li>
+                            <li>Data (Description)</li>
+                        </ul>
+                    </div>
+                    <div class="theory-comparison">
+                        <div class="comparison-title">構造構成主義</div>
+                        <ul style="font-size: 0.8em; text-align: left;">
+                            <li>Observer (Subject)</li>
+                            <li>Focus (Concern)</li>
+                            <li>Method (Method)</li>
+                            <li>Construction (Construction)</li>
+                            <li>Target (Reality)</li>
+                            <li>Data (Phenomenon)</li>
+                        </ul>
+                    </div>
+                    <div class="theory-comparison">
+                        <div class="comparison-title">批判的実在論</div>
+                        <ul style="font-size: 0.8em; text-align: left;">
+                            <li>Observer (Agency)</li>
+                            <li>Focus (Mechanism)</li>
+                            <li>Method (Condition)</li>
+                            <li>Construction (Actual)</li>
+                            <li>Target (Real)</li>
+                            <li>Data (Empirical)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="emergence-box">
+                    <h4>驚くべき構造的収束</h4>
+                    <p>表面的には全く異なる3分野の理論が、深層的には共通の<strong>6要素認知パターン</strong>を持つことが判明</p>
+                    <div class="formula-box">
+                        <strong>共通パターン：</strong><br>
+                        主体的認知 → 焦点的分析 → 方法的選択 → 構成的実践 → 目標的実現 → 証拠的確認
+                    </div>
+                </div>
+
+                <div class="key-finding">
+                    <strong>批判的実在論の圏論的表現により明らかになった成果：</strong>
+                    <ul>
+                        <li>3層存在論の包含関係の数学的表現</li>
+                        <li>創発的因果性の双方向的射による定式化</li>
+                        <li>エージェンシー-構造弁証法の圏論的統合</li>
+                        <li>逆行推論の特殊な射としての定式化</li>
+                        <li>3理論に共通する基本的変革サイクル：<br>
+                            <strong>Agency→Mechanism→Condition→Actual→Real→Empirical</strong></li>
+                    </ul>
+                </div>
+
+                <div class="critical-box">
+                    <strong>次の展開：</strong>この構造的収束の発見は、学際統合の新しい可能性を示唆している。第5章では、この6要素認知パターンの詳細分析を通じて、圏論的学際統合理論の完成を目指す。
+                </div>
+            </div>
+            <div class="slide-number">8/8</div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation-area">
+            <div class="theory-navigation">
+                <button class="nav-btn theory-btn ieee" onclick="navigateToTheory('ieee42010')" title="IEEE 42010の圏論的表現">IEEE 42010</button>
+                <button class="nav-btn theory-btn structuralism" onclick="navigateToTheory('structuralism')" title="構造構成主義の圏論的表現">構造構成主義</button>
+                <button class="nav-btn theory-btn integral" onclick="navigateToTheory('integral')" title="インテグラル理論の圏論的表現">インテグラル理論</button>
+            </div>
+            <div class="main-navigation">
+                <button class="nav-btn home-btn" onclick="goToMainMenu()" title="メインメニューに戻る">🏠 メインメニュー</button>
+                <button class="nav-btn" id="prevBtn">← 前へ</button>
+                <button class="nav-btn" id="nextBtn">次へ →</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < totalSlides - 1) {
+                showSlide(currentSlide + 1);
+            }
+        });
+
+        // Initialize
+        showSlide(0);
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' && currentSlide < totalSlides - 1) {
+                showSlide(currentSlide + 1);
+            } else if (e.key === 'ArrowLeft' && currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        });
+
+        // Navigation functions
+        function goToMainMenu() {
+            window.location.href = 'index.html';
+        }
+
+        function navigateToTheory(theory) {
+            switch(theory) {
+                case 'ieee42010':
+                    window.location.href = 'ieee42010_updated.html';
+                    break;
+                case 'structuralism':
+                    window.location.href = 'structuralism_updated.html';
+                    break;
+                case 'integral':
+                    window.location.href = 'integral_theory_updated.html';
+                    break;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>構造構成主義の圏論的表現</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #d63031 0%, #e17055 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .presentation-container {
+            width: 1122px;
+            height: 794px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            padding: 45px;
+            display: none;
+            background: white;
+            position: relative;
+            overflow-y: auto;
+            padding-bottom: 100px; /* ナビゲーションボタンのスペース確保 */
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        .slide-header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #d63031;
+            padding-bottom: 15px;
+        }
+
+        .slide h1 {
+            color: #2c3e50;
+            font-size: 2.1em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .slide h2 {
+            color: #d63031;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .slide h3 {
+            color: #34495e;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+
+        .slide h4 {
+            color: #e17055;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .slide-content {
+            height: auto;
+            max-height: calc(100vh - 200px);
+        }
+
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .principle-box {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            border: 2px solid #e17055;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .principle-title {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #d63031;
+            margin-bottom: 8px;
+        }
+
+        .principle-description {
+            font-size: 0.85em;
+            color: #2c3e50;
+            line-height: 1.3;
+        }
+
+        .hierarchy-diagram {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: #fff5f5;
+            border-radius: 10px;
+        }
+
+        .hierarchy-box {
+            background: linear-gradient(135deg, #d63031 0%, #e17055 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            margin: 5px 0;
+            min-width: 200px;
+        }
+
+        .hierarchy-arrow {
+            font-size: 1.5em;
+            color: #d63031;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .mapping-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.85em;
+        }
+
+        .mapping-table th,
+        .mapping-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .mapping-table th {
+            background: linear-gradient(135deg, #d63031 0%, #e17055 100%);
+            color: white;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .mapping-table tr:nth-child(even) {
+            background-color: #fff5f5;
+        }
+
+        .element-name {
+            font-weight: bold;
+            color: #d63031;
+        }
+
+        .flow-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            margin: 20px 0;
+            padding: 15px;
+            background: #fff5f5;
+            border-radius: 10px;
+            flex-wrap: wrap;
+        }
+
+        .flow-box {
+            background: linear-gradient(135deg, #d63031 0%, #e17055 100%);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            min-width: 100px;
+            margin: 5px;
+            font-size: 0.85em;
+        }
+
+        .flow-arrow {
+            font-size: 1.5em;
+            color: #d63031;
+            font-weight: bold;
+            margin: 0 5px;
+        }
+
+        .commutative-diagram {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 15px;
+            justify-items: center;
+            align-items: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: #fff5f5;
+            border-radius: 10px;
+        }
+
+        .diagram-node {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.7em;
+            color: white;
+            text-align: center;
+            line-height: 1.1;
+        }
+
+        .node-subject { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+        .node-concern { background: linear-gradient(135deg, #f39c12, #d68910); }
+        .node-method { background: linear-gradient(135deg, #2ecc71, #27ae60); }
+        .node-construction { background: linear-gradient(135deg, #3498db, #2980b9); }
+        .node-reality { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+        .node-phenomenon { background: linear-gradient(135deg, #1abc9c, #16a085); }
+
+        .diagram-arrow {
+            font-size: 1.2em;
+            color: #d63031;
+            font-weight: bold;
+        }
+
+        .functor-diagram {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: #fff5f5;
+            border-radius: 10px;
+        }
+
+        .interest-category {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-title {
+            font-weight: bold;
+            color: #d63031;
+            margin-bottom: 10px;
+        }
+
+        .mini-node {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.6em;
+            color: white;
+            text-align: center;
+        }
+
+        .functor-arrow {
+            font-size: 2em;
+            color: #d63031;
+            font-weight: bold;
+        }
+
+        /* ナビゲーション関連のスタイル */
+        .navigation-area {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .main-navigation {
+            display: flex;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .theory-navigation {
+            display: flex;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 8px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn {
+            padding: 8px 16px;
+            background: #d63031;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s ease;
+            font-size: 0.9em;
+        }
+
+        .nav-btn:hover {
+            background: #b71c1c;
+        }
+
+        .nav-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .home-btn {
+            background: #e74c3c;
+            margin-right: 15px;
+        }
+
+        .home-btn:hover {
+            background: #c0392b;
+        }
+
+        .theory-btn {
+            padding: 6px 12px;
+            font-size: 0.8em;
+        }
+
+        .theory-btn.ieee {
+            background: #3498db;
+        }
+
+        .theory-btn.ieee:hover {
+            background: #2980b9;
+        }
+
+        .theory-btn.critical {
+            background: #00b894;
+        }
+
+        .theory-btn.critical:hover {
+            background: #00a085;
+        }
+
+        .theory-btn.integral {
+            background: #9b59b6;
+        }
+
+        .theory-btn.integral:hover {
+            background: #8e44ad;
+        }
+
+        .slide-number {
+            position: absolute;
+            bottom: 100px;
+            right: 25px;
+            color: #7f8c8d;
+            font-weight: bold;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-left: 4px solid #f39c12;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-size: 0.95em;
+        }
+
+        .key-finding {
+            background: linear-gradient(135deg, #d1f2eb 0%, #a3e4d7 100%);
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-size: 0.95em;
+        }
+
+        .phenomenology-box {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe6e6 100%);
+            border: 2px solid #d63031;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        ul {
+            padding-left: 18px;
+            line-height: 1.4;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        .formula-box {
+            background: #fff5f5;
+            border: 1px solid #d63031;
+            border-radius: 8px;
+            padding: 10px;
+            margin: 8px 0;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        .morphism-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.8em;
+        }
+
+        .morphism-table th,
+        .morphism-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .morphism-table th {
+            background: #d63031;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .morphism-name {
+            font-weight: bold;
+            color: #d63031;
+        }
+
+        .multi-level-diagram {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+            padding: 15px;
+            background: #fff5f5;
+            border-radius: 10px;
+        }
+
+        .level-flow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #d63031;
+        }
+
+        .level-title {
+            font-weight: bold;
+            color: #d63031;
+            min-width: 100px;
+        }
+
+        .level-boxes {
+            display: flex;
+            gap: 8px;
+            flex: 1;
+            justify-content: space-around;
+        }
+
+        .small-box {
+            background: #d63031;
+            color: white;
+            padding: 5px 8px;
+            border-radius: 5px;
+            font-size: 0.7em;
+            text-align: center;
+        }
+
+        .correlation-box {
+            background: linear-gradient(135deg, #fdcb6e 0%, #e17055 100%);
+            border: 2px solid #d63031;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <div class="slide-header">
+                <h1>構造構成主義の圏論的表現</h1>
+                <h2>人間科学統合のメタ理論の数学的構造化</h2>
+            </div>
+            <div class="slide-content">
+                <div class="phenomenology-box">
+                    <h3>西條剛央による構造構成主義</h3>
+                    <p>心理学・教育学・社会学・看護学等の人間科学分野における理論的分裂と方法論的対立を統合する目的で開発されたメタ理論</p>
+                </div>
+
+                <div class="principles-grid">
+                    <div class="principle-box">
+                        <div class="principle-title">関心相関性</div>
+                        <div class="principle-description">すべての認識・知識・行為は<br>特定の関心に相関して成立</div>
+                    </div>
+                    <div class="principle-box">
+                        <div class="principle-title">方法の原理</div>
+                        <div class="principle-description">関心に応じて<br>適切な方法を選択・構成</div>
+                    </div>
+                    <div class="principle-box">
+                        <div class="principle-title">現象学的還元</div>
+                        <div class="principle-description">自然的態度を停止し<br>現象をそのままに記述</div>
+                    </div>
+                    <div class="principle-box">
+                        <div class="principle-title">志向相関性</div>
+                        <div class="principle-description">意識と対象は<br>相関的に構成される</div>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>研究目標：</strong>構造構成主義の4つの基本原理を圏論的に分析し、特に関心相関性の関手的性質に注目することで、革新的な認識論的枠組みの数学的基盤を明確化する
+                </div>
+
+                <div class="key-finding">
+                    <strong>哲学的統合：</strong>フッサール現象学 + ハイデガー解釈学 + ガダマー哲学的解釈学 + ルーマンシステム理論の創意的統合
+                </div>
+            </div>
+            <div class="slide-number">1/8</div>
+        </div>
+
+        <!-- Slide 2: 4原理の論理的階層 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>4原理の論理的階層と数学的定式化</h2>
+            </div>
+            <div class="slide-content">
+                <div class="hierarchy-diagram">
+                    <div class="hierarchy-box">志向相関性<br>（存在論的基盤）</div>
+                    <div class="hierarchy-arrow">↓</div>
+                    <div class="hierarchy-box">関心相関性<br>（認識論的原理）</div>
+                    <div class="hierarchy-arrow">↓</div>
+                    <div class="hierarchy-box">方法の原理<br>（方法論的帰結）</div>
+                    <div class="hierarchy-arrow">↓</div>
+                    <div class="hierarchy-box">現象学的還元<br>（実践的手続き）</div>
+                </div>
+
+                <div class="principles-grid">
+                    <div>
+                        <h4>各原理の構造的含意</h4>
+                        <div class="highlight-box">
+                            <ul>
+                                <li><strong>関心相関性：</strong>認識主体と認識対象の相関的規定<br>→ 関手的変換の基礎原理</li>
+                                <li><strong>方法の原理：</strong>関心と方法の適応的対応関係<br>→ 選択射の存在と一意性</li>
+                                <li><strong>現象学的還元：</strong>構成作用と構成された現実の区別<br>→ 構成射と証拠射の分離</li>
+                                <li><strong>志向相関性：</strong>主体-客体の相互構成的関係<br>→ 双方向射による循環構造</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div>
+                        <h4>統合的理論体系</h4>
+                        <div class="key-finding">
+                            <strong>定理：4原理の構造的統合</strong><br>
+                            構造構成主義の4原理は存在論から実践まで一貫した論理的階層を形成し、統一的な理論体系を構成している。
+                        </div>
+                        <div class="correlation-box">
+                            この階層構造により、対立する人間科学的アプローチ（量的研究vs質的研究、実証主義vs現象学等）の「止揚」が可能となる
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">2/8</div>
+        </div>
+
+        <!-- Slide 3: 6要素への対象化 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>6要素パターンへの対象化</h2>
+            </div>
+            <div class="slide-content">
+                <table class="mapping-table">
+                    <thead>
+                        <tr>
+                            <th>圏論的要素</th>
+                            <th>構造構成主義概念</th>
+                            <th>哲学的基盤</th>
+                            <th>機能的役割</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="element-name">Observer (S)</td>
+                            <td><strong>Subject</strong><br>関心を持つ認識・行為主体</td>
+                            <td>志向相関性の原理</td>
+                            <td>関心を志向する能動的主体</td>
+                        </tr>
+                        <tr>
+                            <td class="element-name">Focus (C)</td>
+                            <td><strong>Concern</strong><br>主体が志向する関心・価値・目標</td>
+                            <td>関心相関性の原理</td>
+                            <td>認識・行為の方向性を決定</td>
+                        </tr>
+                        <tr>
+                            <td class="element-name">Method (M)</td>
+                            <td><strong>Method</strong><br>関心に応じた方法・アプローチ</td>
+                            <td>方法の原理</td>
+                            <td>関心に相関的に選択される手段</td>
+                        </tr>
+                        <tr>
+                            <td class="element-name">Construction (K)</td>
+                            <td><strong>Construction</strong><br>方法適用により構成される知識・理解</td>
+                            <td>構成主義的認識論</td>
+                            <td>能動的な構成作用の産物</td>
+                        </tr>
+                        <tr>
+                            <td class="element-name">Target (R)</td>
+                            <td><strong>Reality</strong><br>構成作用により現れる現実・真理</td>
+                            <td>関心相関的真理論</td>
+                            <td>主観的構成の客観的現れ</td>
+                        </tr>
+                        <tr>
+                            <td class="element-name">Data (P)</td>
+                            <td><strong>Phenomenon</strong><br>現象学的還元により記述される純粋現象</td>
+                            <td>現象学的還元</td>
+                            <td>客観的内容の記述可能性</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="formula-box">
+                    <strong>構造構成主義圏の対象集合：</strong><br>
+                    ob(C_SC) = {S, C, M, K, R, P}
+                </div>
+
+                <div class="key-finding">
+                    この対象化により、構造構成主義の複雑な哲学的議論を認知プロセスの基本構造として統一的に理解することが可能となる
+                </div>
+            </div>
+            <div class="slide-number">3/8</div>
+        </div>
+
+        <!-- Slide 4: 射の定義 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>構成プロセスの射的記述</h2>
+            </div>
+            <div class="slide-content">
+                <table class="morphism-table">
+                    <thead>
+                        <tr>
+                            <th>射</th>
+                            <th>定義</th>
+                            <th>意味</th>
+                            <th>哲学的基盤</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="morphism-name">intend</td>
+                            <td>S → C</td>
+                            <td>特定の関心・価値への志向</td>
+                            <td>志向相関性の原理</td>
+                        </tr>
+                        <tr>
+                            <td class="morphism-name">choose</td>
+                            <td>C → M</td>
+                            <td>関心に相関した方法選択</td>
+                            <td>方法の原理</td>
+                        </tr>
+                        <tr>
+                            <td class="morphism-name">constitute</td>
+                            <td>M → K</td>
+                            <td>知識・理解・実践の構成</td>
+                            <td>構成主義的認識論</td>
+                        </tr>
+                        <tr>
+                            <td class="morphism-name">realize</td>
+                            <td>K → R</td>
+                            <td>構成内容の現実としての現れ</td>
+                            <td>関心相関的真理論</td>
+                        </tr>
+                        <tr>
+                            <td class="morphism-name">manifest</td>
+                            <td>R → P</td>
+                            <td>現実の現象としての記述可能化</td>
+                            <td>現象学的還元</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>構成主義的フィードバック射</h4>
+                <table class="morphism-table">
+                    <tbody>
+                        <tr>
+                            <td class="morphism-name">reflect</td>
+                            <td>P → S</td>
+                            <td>現象から主体への反省的学習</td>
+                            <td>反省的実践論</td>
+                        </tr>
+                        <tr>
+                            <td class="morphism-name">discover</td>
+                            <td>P → C</td>
+                            <td>新たな関心・課題の発見</td>
+                            <td>現象学的発見法</td>
+                        </tr>
+                        <tr>
+                            <td class="morphism-name">validate</td>
+                            <td>K → P</td>
+                            <td>構成内容の現象学的妥当性確認</td>
+                            <td>現象学的妥当化</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="highlight-box">
+                    <h4>射の特徴：</h4>
+                    <ul>
+                        <li>志向性：必然的な関心の選択</li>
+                        <li>相関性：関心と方法の本質的対応</li>
+                        <li>創造性：能動的な構成作用</li>
+                        <li>現実化：主観的構成の客観的現れ</li>
+                        <li>現象化：客観的内容の記述可能性</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-number">4/8</div>
+        </div>
+
+        <!-- Slide 5: 関心相関性の関手的性質 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>関心相関性の関手的性質</h2>
+            </div>
+            <div class="slide-content">
+                <div class="functor-diagram">
+                    <div class="interest-category">
+                        <div class="category-title">関心 I₁ による構成</div>
+                        <div class="mini-node node-subject">S</div>
+                        <div class="mini-node node-concern" style="background: #f39c12;">C₁</div>
+                        <div class="mini-node node-method" style="background: #2ecc71;">M₁</div>
+                        <div class="mini-node node-construction" style="background: #3498db;">K₁</div>
+                        <div class="mini-node node-reality" style="background: #9b59b6;">R₁</div>
+                        <div class="mini-node node-phenomenon" style="background: #1abc9c;">P₁</div>
+                    </div>
+                    
+                    <div style="display: flex; flex-direction: column; align-items: center;">
+                        <div class="functor-arrow">→</div>
+                        <div style="color: #d63031; font-weight: bold; margin: 10px;">F_I</div>
+                        <div style="color: #d63031; font-size: 0.8em;">関心相関関手</div>
+                    </div>
+                    
+                    <div class="interest-category">
+                        <div class="category-title">関心 I₂ による構成</div>
+                        <div class="mini-node node-subject">S</div>
+                        <div class="mini-node node-concern" style="background: #f39c12;">C₂</div>
+                        <div class="mini-node node-method" style="background: #2ecc71;">M₂</div>
+                        <div class="mini-node node-construction" style="background: #3498db;">K₂</div>
+                        <div class="mini-node node-reality" style="background: #9b59b6;">R₂</div>
+                        <div class="mini-node node-phenomenon" style="background: #1abc9c;">P₂</div>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>関心相関関手の定義：</h4>
+                    <div class="formula-box">
+                        F_I: C_SC(I₁) → C_SC(I₂)<br>
+                        対象の対応: F_I(C₁) = C₂, F_I(M₁) = M₂, ...<br>
+                        射の対応: F_I(choose₁) = choose₂, F_I(constitute₁) = constitute₂, ...
+                    </div>
+                </div>
+
+                <div class="key-finding">
+                    <h4>数学的含意：</h4>
+                    <ul>
+                        <li><strong>認識の関心依存性：</strong>I₁ ≠ I₂ ⟹ F_{I₁}(reality) ≠ F_{I₂}(reality)</li>
+                        <li><strong>方法論的多元主義：</strong>異なる関心に対して異なる方法が正当化</li>
+                        <li><strong>真理の関心相関性：</strong>Truth = {F_I(R) | I ∈ Interest_Space}</li>
+                    </ul>
+                </div>
+
+                <div class="correlation-box">
+                    <strong>関手性の検証：</strong>関心相関関手は恒等射保存・合成保存を満たし、構造構成主義の関心相関性原理における論理的一貫性を数学的に保証
+                </div>
+            </div>
+            <div class="slide-number">5/8</div>
+        </div>
+
+        <!-- Slide 6: 構成サイクルの可換図式 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>基本構成サイクルの可換図式</h2>
+            </div>
+            <div class="slide-content">
+                <div class="commutative-diagram">
+                    <div class="diagram-node node-subject">Subject<br>S</div>
+                    <div class="diagram-arrow">→<br>intend</div>
+                    <div class="diagram-node node-concern">Concern<br>C</div>
+                    
+                    <div class="diagram-arrow">↑<br>reflect</div>
+                    <div></div>
+                    <div class="diagram-arrow">↓<br>choose</div>
+                    
+                    <div class="diagram-node node-phenomenon">Phenomenon<br>P</div>
+                    <div class="diagram-arrow">←<br>manifest</div>
+                    <div class="diagram-node node-method">Method<br>M</div>
+                    
+                    <div class="diagram-arrow">↑<br>validate</div>
+                    <div class="diagram-arrow">←<br>realize</div>
+                    <div class="diagram-arrow">↓<br>constitute</div>
+                    
+                    <div class="diagram-node node-construction">Construction<br>K</div>
+                    <div class="diagram-arrow">→<br>discover</div>
+                    <div class="diagram-node node-reality">Reality<br>R</div>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>主要合成パターン：</h4>
+                    <div class="formula-box">
+                        constitution_process = manifest ∘ realize ∘ constitute ∘ choose ∘ intend: S → P
+                    </div>
+                    <div class="formula-box">
+                        development_cycle = reflect ∘ manifest ∘ realize ∘ constitute ∘ choose ∘ intend: S → S
+                    </div>
+                    <div class="formula-box">
+                        discovery_cycle = discover ∘ validate ∘ constitute ∘ choose: C → C
+                    </div>
+                </div>
+
+                <div class="key-finding">
+                    <strong>構成サイクルの自己発展性：</strong>各サイクルは4原理の相互依存関係により螺旋的発展を示し、継続的な主体形成と知識構成を実現する
+                </div>
+            </div>
+            <div class="slide-number">6/8</div>
+        </div>
+
+        <!-- Slide 7: 多層構成プロセス -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>多層構成プロセスの表現</h2>
+            </div>
+            <div class="slide-content">
+                <div class="multi-level-diagram">
+                    <div class="level-flow">
+                        <div class="level-title">個人レベル</div>
+                        <div class="level-boxes">
+                            <div class="small-box">S_individual</div>
+                            <div class="small-box">C_personal</div>
+                            <div class="small-box">M_individual</div>
+                            <div class="small-box">K_personal</div>
+                            <div class="small-box">R_subjective</div>
+                            <div class="small-box">P_individual</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; font-size: 1.2em; color: #d63031;">↕ 相互構成的関係</div>
+                    <div class="level-flow">
+                        <div class="level-title">間主観レベル</div>
+                        <div class="level-boxes">
+                            <div class="small-box">S_intersubjective</div>
+                            <div class="small-box">C_shared</div>
+                            <div class="small-box">M_collaborative</div>
+                            <div class="small-box">K_collective</div>
+                            <div class="small-box">R_intersubjective</div>
+                            <div class="small-box">P_shared</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; font-size: 1.2em; color: #d63031;">↕ 相互構成的関係</div>
+                    <div class="level-flow">
+                        <div class="level-title">社会レベル</div>
+                        <div class="level-boxes">
+                            <div class="small-box">S_social</div>
+                            <div class="small-box">C_public</div>
+                            <div class="small-box">M_institutional</div>
+                            <div class="small-box">K_cultural</div>
+                            <div class="small-box">R_objective</div>
+                            <div class="small-box">P_social</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>多層構成の特徴：</h4>
+                    <ul>
+                        <li><strong>個人レベル：</strong>個人的関心による主観的構成</li>
+                        <li><strong>間主観レベル：</strong>共有された関心による協働的構成</li>
+                        <li><strong>社会レベル：</strong>公共的関心による制度的・文化的構成</li>
+                        <li><strong>相互作用：</strong>各レベルが相互に構成し合う動的関係</li>
+                    </ul>
+                </div>
+
+                <div class="key-finding">
+                    <strong>統合的理解：</strong>構造構成主義は個人から社会まで一貫した構成原理により、人間科学の多層的統合を実現する
+                </div>
+            </div>
+            <div class="slide-number">7/8</div>
+        </div>
+
+        <!-- Slide 8: 妥当性評価と結論 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>圏論的表現の哲学的妥当性</h2>
+            </div>
+            <div class="slide-content">
+                <div class="key-finding">
+                    <h4>4原理との整合性確認</h4>
+                    <ul>
+                        <li><strong>関心相関性：</strong>関手F_Iによる関心依存的構造変換として表現</li>
+                        <li><strong>方法の原理：</strong>射choose: C → Mによる関心-方法対応として表現</li>
+                        <li><strong>現象学的還元：</strong>射manifest: R → Pとvalidate: K → Pによる還元操作として表現</li>
+                        <li><strong>志向相関性：</strong>双方向的な射の合成による主体-客体相関として表現</li>
+                    </ul>
+                </div>
+
+                <div class="principles-grid">
+                    <div>
+                        <h4>実践的適用との対応</h4>
+                        <div class="highlight-box">
+                            <ul>
+                                <li><strong>教育実践：</strong>混合方法論→異なる関心に応じた方法選択</li>
+                                <li><strong>看護実践：</strong>統合的アプローチ→関心相関的な実践構成</li>
+                                <li><strong>組織開発：</strong>多元的介入→関心変換による構造変革</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div>
+                        <h4>哲学的深度の保持</h4>
+                        <div class="highlight-box">
+                            <ul>
+                                <li><strong>現象学的厳密性：</strong>還元操作の数学的表現</li>
+                                <li><strong>構成主義的洞察：</strong>能動的構成作用の射表現</li>
+                                <li><strong>実践的志向：</strong>構成-現実化サイクルの実践展開</li>
+                                <li><strong>統合的視点：</strong>関手による異なる視点の構造的統合</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phenomenology-box">
+                    <h4>研究成果</h4>
+                    <p>構造構成主義の圏論的表現により、哲学分野におけるメタ理論的統合アプローチが<br>
+                    <strong>Subject→Concern→Method→Construction→Reality→Phenomenon</strong><br>
+                    という基本的構成サイクルとして理解可能であることを明確化</p>
+                </div>
+
+                <div class="key-finding">
+                    <strong>重要な発見：</strong>関心相関性が数学的に関手の性質を持ち、これによりIEEE 42010の利害関係者中心アプローチとの構造的類似性が示唆される。客観的な理論比較が可能となる基盤が確立された。
+                </div>
+            </div>
+            <div class="slide-number">8/8</div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation-area">
+            <div class="theory-navigation">
+                <button class="nav-btn theory-btn ieee" onclick="navigateToTheory('ieee42010')" title="IEEE 42010の圏論的表現">IEEE 42010</button>
+                <button class="nav-btn theory-btn critical" onclick="navigateToTheory('critical_realism')" title="批判的実在論の圏論的表現">批判的実在論</button>
+                <button class="nav-btn theory-btn integral" onclick="navigateToTheory('integral')" title="インテグラル理論の圏論的表現">インテグラル理論</button>
+            </div>
+            <div class="main-navigation">
+                <button class="nav-btn home-btn" onclick="goToMainMenu()" title="メインメニューに戻る">🏠 メインメニュー</button>
+                <button class="nav-btn" id="prevBtn">← 前へ</button>
+                <button class="nav-btn" id="nextBtn">次へ →</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < totalSlides - 1) {
+                showSlide(currentSlide + 1);
+            }
+        });
+
+        // Initialize
+        showSlide(0);
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' && currentSlide < totalSlides - 1) {
+                showSlide(currentSlide + 1);
+            } else if (e.key === 'ArrowLeft' && currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        });
+
+        // Navigation functions
+        function goToMainMenu() {
+            window.location.href = 'index.html';
+        }
+
+        function navigateToTheory(theory) {
+            switch(theory) {
+                case 'ieee42010':
+                    window.location.href = 'ieee42010_updated.html';
+                    break;
+                case 'critical_realism':
+                    window.location.href = 'critical_realism_updated.html';
+                    break;
+                case 'integral':
+                    window.location.href = 'integral_theory_updated.html';
+                    break;
+            }
+        }
+    </script>
+</body>
+</html>

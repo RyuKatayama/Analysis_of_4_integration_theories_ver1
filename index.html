@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>圏論的学際統合研究 - メインメニュー</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .presentation-container {
+            width: 1122px;
+            height: 794px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            padding: 60px;
+            display: none;
+            background: white;
+            position: relative;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        .slide-header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+        }
+
+        .slide h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .slide h2 {
+            color: #667eea;
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .slide h3 {
+            color: #34495e;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+        }
+
+        .slide-content {
+            height: calc(100% - 180px);
+            overflow-y: auto;
+        }
+
+        .theory-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .theory-card {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8eeff 100%);
+            border: 2px solid #667eea;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .theory-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+            background: linear-gradient(135deg, #f0f4ff 0%, #e0e8ff 100%);
+        }
+
+        .theory-card:active {
+            transform: translateY(-2px);
+        }
+
+        .theory-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .theory-field {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .pattern-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 0.9em;
+        }
+
+        .pattern-table th,
+        .pattern-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .pattern-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+        }
+
+        .pattern-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .element-role {
+            background-color: #e8f2ff !important;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .similarity-score {
+            font-size: 2em;
+            color: #27ae60;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .flow-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9ff;
+            border-radius: 10px;
+        }
+
+        .flow-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            min-width: 120px;
+        }
+
+        .flow-arrow {
+            font-size: 2em;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .inclusion-diagram {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .inclusion-circle {
+            display: inline-block;
+            margin: 10px;
+            padding: 20px;
+            border: 3px solid;
+            border-radius: 50%;
+            width: 180px;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        .circle-ieee { border-color: #e74c3c; background: #ffe6e6; }
+        .circle-structure { border-color: #f39c12; background: #fff7e6; }
+        .circle-critical { border-color: #2ecc71; background: #e6fff2; }
+        .circle-integral { border-color: #9b59b6; background: #f3e6ff; }
+
+        .navigation {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: #5a6fd8;
+        }
+
+        .nav-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .slide-number {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            color: #7f8c8d;
+            font-weight: bold;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #ffe6cc 0%, #ffd4a3 100%);
+            border-left: 5px solid #f39c12;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .key-finding {
+            background: linear-gradient(135deg, #d5f4e6 0%, #b8e6d2 100%);
+            border-left: 5px solid #27ae60;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .process-step {
+            background: #f8f9ff;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* クリック効果 */
+        .theory-card::after {
+            content: "クリックして詳細表示";
+            position: absolute;
+            bottom: 10px;
+            right: 15px;
+            font-size: 0.8em;
+            color: #667eea;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .theory-card:hover::after {
+            opacity: 1;
+        }
+
+        /* 読み込み中の表示 */
+        .loading {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            display: none;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <div class="slide-header">
+                <h1>圏論的学際統合研究</h1>
+                <h2>4理論構造分析の成果</h2>
+            </div>
+            <div class="slide-content">
+                <div class="theory-grid">
+                    <div class="theory-card" onclick="navigateToTheory('ieee42010')">
+                        <div class="theory-title">IEEE 42010</div>
+                        <div class="theory-field">システム工学分野</div>
+                        <p>アーキテクチャ記述標準<br>利害関係者中心設計</p>
+                    </div>
+                    <div class="theory-card" onclick="navigateToTheory('structuralism')">
+                        <div class="theory-title">構造構成主義</div>
+                        <div class="theory-field">哲学分野</div>
+                        <p>人間科学統合理論<br>関心相関性の原理</p>
+                    </div>
+                    <div class="theory-card" onclick="navigateToTheory('critical_realism')">
+                        <div class="theory-title">批判的実在論</div>
+                        <div class="theory-field">社会科学分野</div>
+                        <p>社会変革理論<br>3層存在論</p>
+                    </div>
+                    <div class="theory-card" onclick="navigateToTheory('integral')">
+                        <div class="theory-title">インテグラル理論</div>
+                        <div class="theory-field">統合心理学分野</div>
+                        <p>4象限統合モデル<br>意識発達理論</p>
+                    </div>
+                </div>
+                <div class="highlight-box">
+                    <strong>研究目的：</strong>圏論的手法により4つの異分野理論の深層構造を分析し、<br>
+                    共通する統合的パターンを発見・検証する
+                </div>
+            </div>
+            <div class="slide-number">メインメニュー</div>
+        </div>
+
+        <!-- Slide 2: 6要素パターンの発見 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>6要素パターンの4理論での確認</h2>
+            </div>
+            <div class="slide-content">
+                <table class="pattern-table">
+                    <thead>
+                        <tr>
+                            <th>要素</th>
+                            <th>IEEE 42010</th>
+                            <th>構造構成主義</th>
+                            <th>批判的実在論</th>
+                            <th>インテグラル理論</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="element-role"><strong>Observer</strong><br>(認知主体)</td>
+                            <td>Stakeholder</td>
+                            <td>Subject</td>
+                            <td>Agency</td>
+                            <td>Integral_Self</td>
+                        </tr>
+                        <tr>
+                            <td class="element-role"><strong>Focus</strong><br>(関心対象)</td>
+                            <td>Concern</td>
+                            <td>Concern</td>
+                            <td>Mechanism</td>
+                            <td>Integral_Challenge</td>
+                        </tr>
+                        <tr>
+                            <td class="element-role"><strong>Method</strong><br>(解決手段)</td>
+                            <td>Viewpoint</td>
+                            <td>Method</td>
+                            <td>Condition</td>
+                            <td>Integral_Practice</td>
+                        </tr>
+                        <tr>
+                            <td class="element-role"><strong>Construction</strong><br>(中間成果)</td>
+                            <td>View</td>
+                            <td>Construction</td>
+                            <td>Actual</td>
+                            <td>Integral_Understanding</td>
+                        </tr>
+                        <tr>
+                            <td class="element-role"><strong>Target</strong><br>(理想目標)</td>
+                            <td>System</td>
+                            <td>Reality</td>
+                            <td>Real</td>
+                            <td>Integral_Consciousness</td>
+                        </tr>
+                        <tr>
+                            <td class="element-role"><strong>Data</strong><br>(観察証拠)</td>
+                            <td>Model</td>
+                            <td>Phenomenon</td>
+                            <td>Empirical</td>
+                            <td>Integral_Evidence</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="similarity-score">構造適合度：100%</div>
+                <div class="key-finding">
+                    <strong>重要な発見：</strong>4理論すべてで6要素パターンが完全に適合！<br>
+                    表面的に異なる分野の理論に共通する深層的認知構造が存在
+                </div>
+            </div>
+            <div class="slide-number">2/8</div>
+        </div>
+
+        <!-- Slide 3: 基本プロセスフロー -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>共通する基本プロセスフロー</h2>
+            </div>
+            <div class="slide-content">
+                <div class="flow-diagram">
+                    <div class="flow-box">Observer<br>(主体)</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box">Focus<br>(課題)</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box">Method<br>(手段)</div>
+                </div>
+                <div class="flow-diagram">
+                    <div class="flow-box">Construction<br>(理解)</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box">Target<br>(目標)</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box">Data<br>(証拠)</div>
+                </div>
+                <div style="text-align: center; margin: 30px 0;">
+                    <div style="font-size: 1.5em; color: #e74c3c; font-weight: bold;">↓ フィードバックループ ↓</div>
+                </div>
+                <div class="flow-diagram">
+                    <div class="flow-box">学習・成長</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box">課題精緻化</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box">継続改善</div>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>各理論での実例：</h3>
+                    <ul>
+                        <li><strong>IEEE:</strong> 利害関係者 → 要求 → 視点 → ビュー → システム → モデル</li>
+                        <li><strong>構造構成主義:</strong> 主体 → 関心 → 方法 → 構成 → 現実 → 現象</li>
+                        <li><strong>批判的実在論:</strong> エージェンシー → 機構 → 条件 → 現実化 → 実在 → 経験</li>
+                        <li><strong>インテグラル:</strong> 統合自己 → 統合課題 → 統合実践 → 統合理解 → 統合意識 → 統合証拠</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-number">3/8</div>
+        </div>
+
+        <!-- Slide 4: 射の構造類似性 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>射（関係性）の構造類似性</h2>
+            </div>
+            <div class="slide-content">
+                <div class="theory-grid">
+                    <div>
+                        <h3>基本認知プロセス</h3>
+                        <div class="process-step">attend射: Observer → Focus<br>主体が課題に注意を向ける</div>
+                        <div class="process-step">select射: Focus → Method<br>課題に応じて手段を選択</div>
+                        <div class="process-step">apply射: Method → Construction<br>手段を適用し理解を構築</div>
+                        <div class="process-step">integrate射: Construction → Target<br>理解から目標状態を実現</div>
+                    </div>
+                    <div>
+                        <h3>フィードバック機構</h3>
+                        <div class="process-step">evidence射: Target → Data<br>目標から観察可能な証拠</div>
+                        <div class="process-step">learn射: Data → Observer<br>証拠による主体の学習成長</div>
+                        <div class="process-step">refine射: Data → Focus<br>証拠による課題の精緻化</div>
+                        <div class="process-step">validate射: Construction → Data<br>中間成果の直接的検証</div>
+                    </div>
+                </div>
+
+                <div class="key-finding">
+                    <strong>発見された共通性：</strong>
+                    <ul>
+                        <li>すべて主体から対象への<strong>認知的関係</strong></li>
+                        <li>すべて<strong>選択的・適応的</strong>プロセス</li>
+                        <li>すべて<strong>循環的改善</strong>メカニズム</li>
+                        <li>すべて<strong>学習・発達</strong>を促進する構造</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-number">4/8</div>
+        </div>
+
+        <!-- Slide 5: インテグラル理論の包摂性 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>インテグラル理論の包摂的構造</h2>
+            </div>
+            <div class="slide-content">
+                <div class="inclusion-diagram">
+                    <div class="inclusion-circle circle-ieee">IEEE 42010<br>(Its象限)<br>技術システム</div>
+                    <div class="inclusion-circle circle-structure">構造構成主義<br>(I-We象限)<br>人間科学</div>
+                    <div class="inclusion-circle circle-critical">批判的実在論<br>(We-Its象限)<br>社会変革</div>
+                </div>
+                <div style="text-align: center; font-size: 2em; margin: 20px; color: #9b59b6;">↓ 統合・包摂 ↓</div>
+                <div class="inclusion-diagram">
+                    <div class="inclusion-circle circle-integral" style="width: 300px; height: 300px; font-size: 1.2em;">
+                        インテグラル理論<br>
+                        <div style="font-size: 0.8em; margin-top: 10px;">
+                            I-It-We-Its<br>
+                            全象限統合<br>
+                            発達段階統合<br>
+                            東西叡智統合
+                        </div>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>包摂関係の発見：</strong>
+                    <ul>
+                        <li>IEEE 42010 ⊂ インテグラル理論（外面的システム象限）</li>
+                        <li>構造構成主義 ⊂ インテグラル理論（内面的統合象限）</li>
+                        <li>批判的実在論 ⊂ インテグラル理論（社会変革象限）</li>
+                    </ul>
+                    ただし完全包摂ではなく、各理論は独自の深度と精緻性を保持
+                </div>
+            </div>
+            <div class="slide-number">5/8</div>
+        </div>
+
+        <!-- Slide 6: 圏論的関手の構成 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>理論間関手の構成成功</h2>
+            </div>
+            <div class="slide-content">
+                <h3>各理論からインテグラル理論への関手が構成可能</h3>
+                
+                <div class="theory-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+                    <div>
+                        <h4>IEEE → インテグラル関手</h4>
+                        <ul style="font-size: 0.8em;">
+                            <li>Stakeholder → Integral_Self</li>
+                            <li>Concern → Integral_Challenge</li>
+                            <li>Viewpoint → Integral_Practice</li>
+                            <li>View → Integral_Understanding</li>
+                            <li>System → Integral_Consciousness</li>
+                            <li>Model → Integral_Evidence</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>構造構成主義 → インテグラル関手</h4>
+                        <ul style="font-size: 0.8em;">
+                            <li>Subject → Integral_Self</li>
+                            <li>Concern → Integral_Challenge</li>
+                            <li>Method → Integral_Practice</li>
+                            <li>Construction → Integral_Understanding</li>
+                            <li>Reality → Integral_Consciousness</li>
+                            <li>Phenomenon → Integral_Evidence</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>批判的実在論 → インテグラル関手</h4>
+                        <ul style="font-size: 0.8em;">
+                            <li>Agency → Integral_Self</li>
+                            <li>Mechanism → Integral_Challenge</li>
+                            <li>Condition → Integral_Practice</li>
+                            <li>Actual → Integral_Understanding</li>
+                            <li>Real → Integral_Consciousness</li>
+                            <li>Empirical → Integral_Evidence</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 30px;">逆方向関手：インテグラル理論からの特化・投影</h3>
+                <div class="theory-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+                    <div>
+                        <h4>インテグラル → IEEE関手</h4>
+                        <ul style="font-size: 0.8em; color: #666;">
+                            <li>Integral_Self → Stakeholder<br><span style="font-size: 0.7em;">(Its象限への特化)</span></li>
+                            <li>Integral_Challenge → Concern<br><span style="font-size: 0.7em;">(技術的課題への焦点化)</span></li>
+                            <li>Integral_Practice → Viewpoint<br><span style="font-size: 0.7em;">(技術的方法論への投影)</span></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>インテグラル → 構造構成主義関手</h4>
+                        <ul style="font-size: 0.8em; color: #666;">
+                            <li>Integral_Self → Subject<br><span style="font-size: 0.7em;">(I-We象限への特化)</span></li>
+                            <li>Integral_Challenge → Concern<br><span style="font-size: 0.7em;">(人間科学的関心への焦点化)</span></li>
+                            <li>Integral_Practice → Method<br><span style="font-size: 0.7em;">(現象学的方法への投影)</span></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>インテグラル → 批判的実在論関手</h4>
+                        <ul style="font-size: 0.8em; color: #666;">
+                            <li>Integral_Self → Agency<br><span style="font-size: 0.7em;">(We-Its象限への特化)</span></li>
+                            <li>Integral_Challenge → Mechanism<br><span style="font-size: 0.7em;">(社会構造的問題への焦点化)</span></li>
+                            <li>Integral_Practice → Condition<br><span style="font-size: 0.7em;">(変革的条件設定への投影)</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="key-finding">
+                    <strong>数学的検証結果：</strong>
+                    <ul>
+                        <li><strong>関手性確認：</strong>恒等射保持・合成保持を満たす</li>
+                        <li><strong>自然変換存在：</strong>理論間の「自然な」対応関係</li>
+                        <li><strong>可換図式成立：</strong>プロセスの論理的整合性確認</li>
+                        <li><strong>構造保存性：</strong>本質的関係性が翻訳で保持される</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box">
+                    これにより、異分野理論間の<strong>客観的・数学的翻訳</strong>が可能であることが実証された
+                </div>
+            </div>
+            <div class="slide-number">6/8</div>
+        </div>
+
+        <!-- Slide 7: 創発的統合の可能性 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>4理論統合による創発的可能性</h2>
+            </div>
+            <div class="slide-content">
+                <div class="theory-grid" style="grid-template-columns: 1fr 1fr;">
+                    <div>
+                        <h3>新しい理論的可能性</h3>
+                        <div class="highlight-box">
+                            <strong>1. 多領域統合問題解決理論</strong><br>
+                            技術的 + 存在論的 + 社会的 + 意識的統合
+                        </div>
+                        <div class="highlight-box">
+                            <strong>2. 文化横断的普遍理論</strong><br>
+                            西洋工学 + 日本哲学 + 英国社会科学 + 東西統合心理学
+                        </div>
+                        <div class="highlight-box">
+                            <strong>3. 多次元発達理論</strong><br>
+                            技術的成熟 + 存在的成長 + 社会的発展 + 意識的進化
+                        </div>
+                    </div>
+                    <div>
+                        <h3>実用的統合戦略</h3>
+                        <div class="process-step">Phase 1: 部分統合<br>特定問題での2-3理論適用</div>
+                        <div class="process-step">Phase 2: 統合フレームワーク<br>6要素基盤の問題解決枠組み</div>
+                        <div class="process-step">Phase 3: 実践共同体<br>4理論専門家の協働</div>
+                        <div class="process-step">Phase 4: メタ理論発展<br>新統合理論の創発</div>
+                    </div>
+                </div>
+
+                <div class="key-finding">
+                    <strong>期待される社会的価値：</strong>
+                    <ul>
+                        <li>複雑な21世紀的課題（気候変動、パンデミック、格差等）への統合的対応</li>
+                        <li>分野横断的人材育成・教育改革</li>
+                        <li>東西文化統合による新しい知識創造パラダイム</li>
+                        <li>個人から社会まで一貫した発達・変革支援</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-number">7/8</div>
+        </div>
+
+        <!-- Slide 8: 結論 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>研究成果と今後の展開</h2>
+            </div>
+            <div class="slide-content">
+                <div class="key-finding">
+                    <h3>主要な研究成果</h3>
+                    <ul>
+                        <li><strong>6要素メタ構造の発見：</strong>4理論に共通する深層認知パターンを特定</li>
+                        <li><strong>圏論的統合手法の実証：</strong>数学的厳密性を持つ学際統合が可能</li>
+                        <li><strong>包摂関係の解明：</strong>インテグラル理論の包摂的構造を確認</li>
+                        <li><strong>文化横断的普遍性：</strong>西洋・東洋の理論に共通構造を発見</li>
+                    </ul>
+                </div>
+
+                <div class="theory-grid">
+                    <div>
+                        <h3>学術的貢献</h3>
+                        <div class="highlight-box">
+                            <ul>
+                                <li><strong>方法論革新：</strong>圏論的学際研究手法の確立</li>
+                                <li><strong>理論統合：</strong>異分野理論の数学的統合実現</li>
+                                <li><strong>客観性確保：</strong>主観的類推を超えた客観的統合</li>
+                                <li><strong>新分野開拓：</strong>統合的問題解決学の基盤構築</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>今後の展開</h3>
+                        <div class="highlight-box">
+                            <ul>
+                                <li><strong>対象拡張：</strong>さらに多様な理論・文化の包摂</li>
+                                <li><strong>実証深化：</strong>大規模実証研究による効果検証</li>
+                                <li><strong>応用展開：</strong>医療・教育・経営等への実用化</li>
+                                <li><strong>国際協力：</strong>多文化研究チームの形成</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 30px; padding: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 10px; font-size: 1.2em; font-weight: bold;">
+                    圏論的学際統合研究により、<br>
+                    人類知識の新しい統合パラダイムが開かれた
+                </div>
+            </div>
+            <div class="slide-number">8/8</div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn">← 前へ</button>
+            <button class="nav-btn" id="nextBtn">次へ →</button>
+        </div>
+    </div>
+
+    <!-- Loading indicator -->
+    <div class="loading" id="loading">
+        <div>理論ページを読み込み中...</div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < totalSlides - 1) {
+                showSlide(currentSlide + 1);
+            }
+        });
+
+        // Initialize
+        showSlide(0);
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' && currentSlide < totalSlides - 1) {
+                showSlide(currentSlide + 1);
+            } else if (e.key === 'ArrowLeft' && currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        });
+
+        // Navigation to theory pages - 修正されたファイル名を使用
+        function navigateToTheory(theory) {
+            const loading = document.getElementById('loading');
+            loading.style.display = 'block';
+            
+            setTimeout(() => {
+                loading.style.display = 'none';
+                switch(theory) {
+                    case 'ieee42010':
+                        window.location.href = 'ieee42010_updated.html';
+                        break;
+                    case 'structuralism':
+                        window.location.href = 'structuralism_updated.html';
+                        break;
+                    case 'critical_realism':
+                        window.location.href = 'critical_realism_updated.html';
+                        break;
+                    case 'integral':
+                        window.location.href = 'integral_theory_updated.html';
+                        break;
+                }
+            }, 500);
+        }
+    </script>
+</body>
+</html>
